@@ -1,0 +1,39 @@
+from obtener_datos import datos_lluvia, datos_caudal
+
+def encontrar_xs(datos, puntos_x0):
+    x_s = []
+    j = 0
+    for i in range(0, len(datos)):
+        if datos[i][0] == str(puntos_x0[j]):
+            x_s.append([datos[i - 1][1], datos[i + 1][1]])
+            if j < len(puntos_x0) - 1:
+                j += 1
+    return x_s
+
+
+def diferencia_centrada(puntos, h):
+    derivada1 = (float(puntos[1]) - float(puntos[0])) / (2 * h)
+    return derivada1
+
+
+if __name__ == "__main__":
+    puntos_x0_lluvia = [6, 18, 30, 54, 78]
+    puntos_x0_caudal = [1, 2, 3, 4, 5, 6, 7]
+    lluvia = datos_lluvia()[1:]
+    caudal_datos = datos_caudal()[1:]
+    caudal = [[datos[1], datos[2]] for datos in caudal_datos]
+
+    pares_xs_lluvia = encontrar_xs(lluvia, puntos_x0_lluvia)
+    pares_xs_caudal = encontrar_xs(caudal, puntos_x0_caudal)
+    
+    diferencia_lluvia = []
+    diferencia_caudal = []
+
+    for par_lluvia in pares_xs_lluvia:
+        diferencia_lluvia.append(diferencia_centrada(par_lluvia, 3))
+
+    for par_caudal in pares_xs_caudal:
+        diferencia_caudal.append(diferencia_centrada(par_caudal, 1))
+
+    print(diferencia_lluvia)
+    print(diferencia_caudal)
