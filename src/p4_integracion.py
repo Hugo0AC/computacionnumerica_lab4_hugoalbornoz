@@ -26,6 +26,12 @@ def newton_cotes_cuatro(q, h):
         volumen += (2 * h / 45) * (7 * q[i] + 32 * q[i + 1] + 12 * q[i + 2] + 32 * q[i + 3] + 7 * q[i + 4])
     return volumen
 
+def calcular_exceso(v_simpson_13, h):
+    volumen_base = (268.15 * 12 * h) / (10**6)
+    volumen_exceso = v_simpson_13 - volumen_base
+    porcentaje = (volumen_exceso / 1544) * 100
+    return volumen_base, volumen_exceso, porcentaje
+
 
 def p4_main():
     h = 86400
@@ -48,3 +54,10 @@ def p4_main():
     print(v_simpson_38)
     #4.
     print(v_newton_cotes)
+
+    #5
+    base, exceso, porcentaje = calcular_exceso(v_simpson_13, h)
+    print("Volumen sin temporal:", base, "millones de m3")
+    print("Volumen excedente:", exceso, "millones de m3")
+    print("Porcentaje capacidad Colbun:", porcentaje, "%")
+p4_main()

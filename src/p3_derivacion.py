@@ -15,6 +15,10 @@ def diferencia_centrada(puntos, h):
     derivada1 = (float(puntos[1]) - float(puntos[0])) / (2 * h)
     return derivada1
 
+def convertir_volumen(intensidad, area_km2):
+    area_m2 = area_km2 * 1000000
+    return (intensidad / 1000) * area_m2
+
 
 def p3_main():
     puntos_x0_lluvia = [6, 18, 30, 54, 78]
@@ -39,3 +43,10 @@ def p3_main():
     print(diferencia_lluvia)
     #4. Tabla 4)
     print(diferencia_caudal)
+
+    #voluemn
+    intesidad_maxima = max(diferencia_lluvia)
+    volumen = convertir_volumen (intesidad_maxima, 232)
+    print(f"{intesidad_maxima} - {volumen}")
+
+p3_main()

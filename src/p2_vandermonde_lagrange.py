@@ -6,7 +6,7 @@ def obtener_nodos(nodos_especificos):
     nodos = []
     for dato in datos:
         if dato[0] in nodos_especificos:
-            nodos.append([int(dato[1]), float(dato[2])])
+            nodos.append([float(dato[1]), float(dato[2])])
 
     return nodos
 
@@ -65,6 +65,29 @@ def evaluar_vandermonde(coeficientes, t=2.5):
         resultado += coeficientes[i] * (t ** (n - 1 - i))
     return resultado
 
+def obtener_peak(coeficientes):
+    a, b, c = coeficientes[:3]
+
+    if len(coeficientes) == 4:
+        A = 3 * a
+        B = 2 * b
+        C = c
+
+        discriminante = B**2 - 4*A*C
+        raices = [
+            (-B + discriminante**0.5) / (2*A),
+            (-B - discriminante**0.5) / (2*A)
+        ]
+
+        t_peak = max(raices)
+
+    else:
+        t_peak = -b / (2*a)
+
+    q_peak = evaluar_vandermonde(coeficientes, t_peak)
+
+    return t_peak, q_peak
+
 def p2_main():
     nodos_especificos = ["22 jun", "23 jun", "24 jun", "25 jun"]
     nodos = obtener_nodos(nodos_especificos)
@@ -72,7 +95,20 @@ def p2_main():
     vandermonde = resolver_vandermonde(nodos)
     print(vandermonde)
     #2. Verificar ambas formas con t=2.5
-    resul_vandermonde = evaluar_vandermonde(nodos)
+    resul_vandermonde = evaluar_vandermonde(vandermonde)
     resul_lagrange = evaluar_lagrange(nodos)
     print(resul_vandermonde)
     print(resul_lagrange)
+    #3. PEak
+    t_peak, q_peak = obtener_peak(vandermonde)
+    print(f"Peak grado 3: {t_peak:.5f} días, {q_peak:.2f} m3/s")
+
+    #punto 4
+    nodos2 = obtener_nodos(["23 jun", "24 jun", "25 jun"])
+    vandermonde2 = resolver_vandermonde(nodos2)
+
+    t_peak2, q_peak2 = obtener_peak(vandermonde2)
+
+    print(f"Peak grado 2: {t_peak2:.5f} días, {q_peak2:.2f} m3/s")
+
+p2_main()

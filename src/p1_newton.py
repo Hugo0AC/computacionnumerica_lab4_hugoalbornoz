@@ -32,6 +32,58 @@ def diferencias_divididas(t, p):
 
     return d
 
+def estimacion_error(t, p, x):
+    d = diferencias_divididas(t, p)
+
+    # Diferencia dividida de orden 5
+    diferencia_orden5 = d[0][5]
+
+    # Producto (x-x0)(x-x1)...(x-x4)
+    producto = 1.0
+
+    for i in range(len(t) - 1):
+        producto *= (x - t[i])
+
+    error = diferencia_orden5 * producto
+
+    return error
+
+def newton_adelante(t, p, x):
+    d = diferencias_divididas(t, p)
+
+    resultado = d[0][0]
+    producto = 1.0
+
+    for j in range(1, len(t)):
+        producto *= (x - t[j-1])
+        resultado += d[0][j] * producto
+
+    return resultado
+
+def newton_atras(t, p, x):
+    t = t[::-1]
+    p = p[::-1]
+
+    d = diferencias_divididas(t, p)
+
+    resultado = d[0][0]
+    producto = 1.0
+
+    for j in range(1, len(t)):
+        producto *= (x - t[j-1])
+        resultado += d[0][j] * producto
+
+    return resultado
+
+def calcular_errores(valor_estimado, error_estimado):
+    valor_real = 82.4
+
+    error_absoluto = abs(valor_real - valor_estimado)
+    error_relativo = error_absoluto / abs(valor_real)
+    error_real_signo = valor_real - valor_estimado
+
+    return error_absoluto, error_relativo, error_real_signo, error_estimado
+
 def p1_main():
     #1. Tabla diferencias divididas
     nodos_especificos = [39, 42, 45, 51, 54]
@@ -39,3 +91,22 @@ def p1_main():
     d = diferencias_divididas(t, p)
     for linea in d:
         print(linea)
+
+    adelante = newton_adelante(t, p, 48)
+    atras = newton_atras(t, p, 48)
+
+    print(f"Adelante: {adelante}\nAtras: {atras}\nDiferencia: {(adelante - atras)}")
+
+    nodos_error = [39, 42, 45, 51, 54, 57]
+    t2, p2 = obtencion_nodods(nodos_error)
+    error = estimacion_error(t2, p2, 48)
+    print(error)
+
+    ea, er, er_signo, ee = calcular_errores(atras, error)
+    print(f"\nError absoluto: {ea:.4f} mm\n"
+        f"Error relativo: {er:.6f}\n"
+        f"Error relativo porcentual: {er * 100:.4f}%\n"
+        f"Error real con signo: {er_signo:.4f} mm\n"
+        f"Error estimado: {ee:.4f} mm")
+
+p1_main()
