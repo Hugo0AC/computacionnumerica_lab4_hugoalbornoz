@@ -1,4 +1,5 @@
 #Peak de crecida (Vandermonde y Lagrange)
+import os
 from obtener_datos import datos_caudal
 
 def obtener_nodos(nodos_especificos):
@@ -89,26 +90,40 @@ def obtener_peak(coeficientes):
     return t_peak, q_peak
 
 def p2_main():
-    nodos_especificos = ["22 jun", "23 jun", "24 jun", "25 jun"]
-    nodos = obtener_nodos(nodos_especificos)
-    #1. Matriz vandermonde
-    vandermonde = resolver_vandermonde(nodos)
-    print(vandermonde)
-    #2. Verificar ambas formas con t=2.5
-    resul_vandermonde = evaluar_vandermonde(vandermonde)
-    resul_lagrange = evaluar_lagrange(nodos)
-    print(resul_vandermonde)
-    print(resul_lagrange)
-    #3. PEak
-    t_peak, q_peak = obtener_peak(vandermonde)
-    print(f"Peak grado 3: {t_peak:.5f} días, {q_peak:.2f} m3/s")
+    os.makedirs("results", exist_ok=True)
+    with open(os.path.join("results", "Respuesta_p2.md"), "w") as archivo:
+        print("# Respuesta Problema 2 - Peak de crecida (Vandermonde y Lagrange)", file=archivo)
 
-    #punto 4
-    nodos2 = obtener_nodos(["23 jun", "24 jun", "25 jun"])
-    vandermonde2 = resolver_vandermonde(nodos2)
+        nodos_especificos = ["22 jun", "23 jun", "24 jun", "25 jun"]
+        nodos = obtener_nodos(nodos_especificos)
+        #1. Matriz vandermonde
+        vandermonde = resolver_vandermonde(nodos)
+        print("\n## 1. Coeficientes del polinomio (metodo de Vandermonde, grado 3)\n", file=archivo)
+        print("Nodos utilizados: 22 jun, 23 jun, 24 jun, 25 jun\n", file=archivo)
+        print("| Termino | Coeficiente |\n|---|---|", file=archivo)
+        for i, coef in enumerate(vandermonde):
+            print(f"| t^{len(vandermonde) - 1 - i} | {coef} |", file=archivo)
+        #2. Verificar ambas formas con t=2.5
+        resul_vandermonde = evaluar_vandermonde(vandermonde)
+        resul_lagrange = evaluar_lagrange(nodos)
+        print("\n## 2. Verificacion en t = 2.5\n", file=archivo)
+        print(f"| Metodo | Resultado |\n"
+            f"|---|---|\n"
+            f"| Vandermonde | {resul_vandermonde} |\n"
+            f"| Lagrange | {resul_lagrange} |", file=archivo)
+        #3. PEak
+        t_peak, q_peak = obtener_peak(vandermonde)
+        print("\n## 3. Peak de crecida con polinomio de grado 3\n", file=archivo)
+        print(f"- **Peak grado 3:** {t_peak:.5f} dias, {q_peak:.2f} m3/s", file=archivo)
 
-    t_peak2, q_peak2 = obtener_peak(vandermonde2)
+        #punto 4
+        nodos2 = obtener_nodos(["23 jun", "24 jun", "25 jun"])
+        vandermonde2 = resolver_vandermonde(nodos2)
 
-    print(f"Peak grado 2: {t_peak2:.5f} días, {q_peak2:.2f} m3/s")
+        t_peak2, q_peak2 = obtener_peak(vandermonde2)
+
+        print("\n## 4. Peak de crecida con polinomio de grado 2\n", file=archivo)
+        print("Nodos utilizados: 23 jun, 24 jun, 25 jun\n", file=archivo)
+        print(f"- **Peak grado 2:** {t_peak2:.5f} dias, {q_peak2:.2f} m3/s", file=archivo)
 
 p2_main()

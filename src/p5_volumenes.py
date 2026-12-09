@@ -1,3 +1,4 @@
+import os
 from obtener_datos import datos_lluvia
 from p1_newton import obtencion_nodods, newton_atras
 
@@ -45,13 +46,27 @@ def p5_main():
     comparacion = comparar_lluvia(precipitaciones)
     integral = calcular_integral(precipitaciones)
 
-    print("Inciso 1:", volumen, piscinas)
-    print("Inciso 2:", comparacion)
-    print("Inciso 3:", integral)
+    os.makedirs("results", exist_ok=True)
+    with open(os.path.join("results", "Respuesta_p5.md"), "w") as archivo:
+        print("# Respuesta Problema 5 - Volumen de lluvia, comparacion y acumulado total", file=archivo)
+
+        print("\n## Inciso 1. Volumen de lluvia y piscinas equivalentes\n", file=archivo)
+        print("| Medida | Valor |\n|---|---|", file=archivo)
+        print(f"| Volumen de lluvia | {volumen} m3 |", file=archivo)
+        print(f"| Piscinas equivalentes | {piscinas} |", file=archivo)
+
+        (estimado, lluvia_23_estimada, lluvia_24_estimada,
+        lluvia_23_real, lluvia_24_real, cambio_23, cambio_24) = comparacion
+        print("\n## Inciso 2. Comparacion de lluvia con el dato estimado y el dato real\n", file=archivo)
+        print(f"Valor estimado con Newton hacia atras en t = 48 horas: **{estimado}**\n", file=archivo)
+        print("| Concepto | Con dato estimado | Con dato real | Cambio (real - estimado) |\n|---|---|---|---|", file=archivo)
+        print(f"| Lluvia 23 | {lluvia_23_estimada} | {lluvia_23_real} | {cambio_23} |", file=archivo)
+        print(f"| Lluvia 24 | {lluvia_24_estimada} | {lluvia_24_real} | {cambio_24} |", file=archivo)
+
+        print("\n## Inciso 3. Integral (lluvia acumulada total)\n", file=archivo)
+        print(f"- **Lluvia acumulada entre la hora 0 y la hora 96:** {integral}", file=archivo)
 
 
 
 
 p5_main()
-
-

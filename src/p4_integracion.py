@@ -1,3 +1,4 @@
+import os
 from obtener_datos import datos_caudal
 
 def trapecio(q, h):
@@ -46,18 +47,28 @@ def p4_main():
     v_simpson_38 = simpson_tres_octavos(q, h) / (10**6)
     v_newton_cotes = newton_cotes_cuatro(q, h) / (10**6)
 
-    #1.
-    print(v_trapecio)
-    #2.
-    print(v_simpson_13)
-    #3.
-    print(v_simpson_38)
-    #4.
-    print(v_newton_cotes)
+    os.makedirs("results", exist_ok=True)
+    with open(os.path.join("results", "Respuesta_p4.md"), "w") as archivo:
+        print("# Respuesta Problema 4 - Volumen de la crecida (integracion numerica)", file=archivo)
 
-    #5
-    base, exceso, porcentaje = calcular_exceso(v_simpson_13, h)
-    print("Volumen sin temporal:", base, "millones de m3")
-    print("Volumen excedente:", exceso, "millones de m3")
-    print("Porcentaje capacidad Colbun:", porcentaje, "%")
+        print("\n## 1. Volumen total segun cada metodo\n", file=archivo)
+        print("Paso h = 86400 s (1 dia). Datos de caudal entre los dias 0 y 12.\n", file=archivo)
+        print("| Metodo | Volumen (millones de m3) |\n|---|---|", file=archivo)
+        #1.
+        print(f"| Trapecio | {v_trapecio} |", file=archivo)
+        #2.
+        print(f"| Simpson 1/3 | {v_simpson_13} |", file=archivo)
+        #3.
+        print(f"| Simpson 3/8 | {v_simpson_38} |", file=archivo)
+        #4.
+        print(f"| Newton-Cotes de cuatro intervalos | {v_newton_cotes} |", file=archivo)
+
+        #5
+        base, exceso, porcentaje = calcular_exceso(v_simpson_13, h)
+        print("\n## 2. Volumen excedente por el temporal\n", file=archivo)
+        print("Se utiliza el volumen obtenido con Simpson 1/3.\n", file=archivo)
+        print("| Medida | Valor |\n|---|---|", file=archivo)
+        print(f"| Volumen sin temporal | {base} millones de m3 |", file=archivo)
+        print(f"| Volumen excedente | {exceso} millones de m3 |", file=archivo)
+        print(f"| Porcentaje capacidad Colbun | {porcentaje} % |", file=archivo)
 p4_main()

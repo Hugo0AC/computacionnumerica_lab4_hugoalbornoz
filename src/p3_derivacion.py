@@ -1,3 +1,4 @@
+import os
 from obtener_datos import datos_lluvia, datos_caudal
 
 def encontrar_xs(datos, puntos_x0):
@@ -39,14 +40,29 @@ def p3_main():
     for par_caudal in pares_xs_caudal:
         diferencia_caudal.append(diferencia_centrada(par_caudal, 1))
 
-    #1. Tabla 1)
-    print(diferencia_lluvia)
-    #4. Tabla 4)
-    print(diferencia_caudal)
+    os.makedirs("results", exist_ok=True)
+    with open(os.path.join("results", "Respuesta_p3.md"), "w") as archivo:
+        print("# Respuesta Problema 3 - Diferencia centrada (lluvia y caudal)", file=archivo)
 
-    #voluemn
-    intesidad_maxima = max(diferencia_lluvia)
-    volumen = convertir_volumen (intesidad_maxima, 232)
-    print(f"{intesidad_maxima} - {volumen}")
+        #1. Tabla 1)
+        print("\n## 1. Intensidad de lluvia (diferencia centrada, h = 3)\n", file=archivo)
+        print("| Hora (t) | Intensidad de lluvia (mm/h) |\n|---|---|", file=archivo)
+        for x0, valor in zip(puntos_x0_lluvia, diferencia_lluvia):
+            print(f"| {x0} | {valor} |", file=archivo)
+        #4. Tabla 4)
+        print("\n## 2. Variacion del caudal (diferencia centrada, h = 1)\n", file=archivo)
+        print("| Dia (t) | Variacion de caudal (m3/s por dia) |\n|---|---|", file=archivo)
+        for x0, valor in zip(puntos_x0_caudal, diferencia_caudal):
+            print(f"| {x0} | {valor} |", file=archivo)
+
+        #voluemn
+        intesidad_maxima = max(diferencia_lluvia)
+        volumen = convertir_volumen (intesidad_maxima, 232)
+        print("\n## 3. Intensidad maxima y volumen\n", file=archivo)
+        print("Area utilizada: 232 km2\n", file=archivo)
+        print(f"| Medida | Valor |\n"
+            f"|---|---|\n"
+            f"| Intensidad maxima | {intesidad_maxima} |\n"
+            f"| Volumen | {volumen} |", file=archivo)
 
 p3_main()

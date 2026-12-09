@@ -1,0 +1,5 @@
+promt1 : Te entregaré cinco códigos en Python, cada uno con una función main() que contiene datos de funciones y varios print(). Transforma esos print() en salidas a archivo Markdown (.md) dentro de la ruta relativa results\, con nombres Respuesta_p1 hasta Respuesta_p5 (en orden de entrega) y con cada resultado claramente rotulado, usando tablas cuando corresponda. El texto de salida debe estar en español, sin tildes ni eñes. No modifiques nada del código original: ajusta únicamente las salidas.
+
+promt2: Muéstrame, paso a paso, las fórmulas necesarias para calcular una tabla de diferencias divididas mediante un proceso iterativo: cómo se inicializa la primera columna con los valores de la función y cómo se obtiene cada orden a partir del anterior usando los nodos
+
+promt3: Explicame, paso a paso, las fórmulas necesarias, a traves de un pseudocodigo sencillo, para resolver un sistema de ecuaciones mediante una matriz de Vandermonde mediante un proceso iterativo.
