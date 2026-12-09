@@ -27,8 +27,7 @@ def newton_cotes_cuatro(q, h):
     return volumen
 
 
-
-if __name__ == "__main__":
+def p4_main():
     h = 86400
     caudal_datos = datos_caudal()[1:]
     q = []
@@ -41,10 +40,11 @@ if __name__ == "__main__":
     v_simpson_38 = simpson_tres_octavos(q, h) / (10**6)
     v_newton_cotes = newton_cotes_cuatro(q, h) / (10**6)
 
+    #1.
     print(v_trapecio)
+    #2.
     print(v_simpson_13)
+    #3.
     print(v_simpson_38)
+    #4.
     print(v_newton_cotes)
-
-
-

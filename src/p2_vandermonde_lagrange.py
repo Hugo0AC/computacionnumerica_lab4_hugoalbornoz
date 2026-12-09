@@ -1,3 +1,4 @@
+#Peak de crecida (Vandermonde y Lagrange)
 from obtener_datos import datos_caudal
 
 def obtener_nodos(nodos_especificos):
@@ -64,14 +65,14 @@ def evaluar_vandermonde(coeficientes, t=2.5):
         resultado += coeficientes[i] * (t ** (n - 1 - i))
     return resultado
 
-
-
-
-
-if __name__ == "__main__":
+def p2_main():
     nodos_especificos = ["22 jun", "23 jun", "24 jun", "25 jun"]
     nodos = obtener_nodos(nodos_especificos)
-    print(nodos)
-    van = resolver_vandermonde(nodos)
-    print(evaluar_lagrange(nodos))
-    print(evaluar_vandermonde(van))
+    #1. Matriz vandermonde
+    vandermonde = resolver_vandermonde(nodos)
+    print(vandermonde)
+    #2. Verificar ambas formas con t=2.5
+    resul_vandermonde = evaluar_vandermonde(nodos)
+    resul_lagrange = evaluar_lagrange(nodos)
+    print(resul_vandermonde)
+    print(resul_lagrange)

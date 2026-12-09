@@ -16,7 +16,7 @@ def diferencia_centrada(puntos, h):
     return derivada1
 
 
-if __name__ == "__main__":
+def p3_main():
     puntos_x0_lluvia = [6, 18, 30, 54, 78]
     puntos_x0_caudal = [1, 2, 3, 4, 5, 6, 7]
     lluvia = datos_lluvia()[1:]
@@ -35,5 +35,7 @@ if __name__ == "__main__":
     for par_caudal in pares_xs_caudal:
         diferencia_caudal.append(diferencia_centrada(par_caudal, 1))
 
+    #1. Tabla 1)
     print(diferencia_lluvia)
+    #4. Tabla 4)
     print(diferencia_caudal)

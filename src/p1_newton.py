@@ -1,3 +1,4 @@
+#Recuperar el dato perdido (Interpolacion de Newton)
 from obtener_datos import datos_lluvia
 
 def obtencion_nodods(nodos_especificos):
@@ -31,7 +32,8 @@ def diferencias_divididas(t, p):
 
     return d
 
-if __name__ =="__main__":
+def p1_main():
+    #1. Tabla diferencias divididas
     nodos_especificos = [39, 42, 45, 51, 54]
     t, p = obtencion_nodods(nodos_especificos)
     d = diferencias_divididas(t, p)
